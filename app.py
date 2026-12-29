@@ -881,10 +881,14 @@ with header_col2:
                         send_robot_command(supabase_client, "RECULER", vitesse=vitesse_select)
                         st.rerun()
 
-            mission_col, pause_col = st.columns(2)
+            mission_col, arm_col, pause_col = st.columns([1.2, 1.5, 1])
             with mission_col:
                 if st.button("DÉMARRER MISSION", use_container_width=True, key="remote_start_mission"):
                     send_robot_command(supabase_client, "DEMARRER_MISSION", vitesse=vitesse_select)
+                    st.rerun()
+            with arm_col:
+                if st.button("DESCENDRE LE BRAS", use_container_width=True, key="remote_arm_down"):
+                    send_robot_command(supabase_client, "DESCENDRE", vitesse=vitesse_select)
                     st.rerun()
             with pause_col:
                 if st.button("PAUSE MISSION", use_container_width=True, key="remote_pause_mission"):
